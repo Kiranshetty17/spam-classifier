@@ -5,3 +5,4 @@ model.pkl
 vectorizer.pkl
 .env
 .DS_Store
+combined_data.csv
