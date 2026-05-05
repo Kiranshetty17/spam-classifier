@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="section-title">Welcome Back</h1>
+<p class="subtitle">Log in to save your predictions and view your spam history.</p>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Login</button>
+</form>
+{% endblock %}

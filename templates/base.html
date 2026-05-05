@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detector</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top left, #5b7ff4 0%, #1e1f6f 40%, #0c1129 100%);
+            color: #eef2ff;
+            min-height: 100vh;
+        }
+        .container {
+            width: min(1140px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 40px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 28px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 28px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 24px 56px rgba(0,0,0,0.18);
+        }
+        header h2 {
+            margin: 0;
+            font-size: 1.85rem;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        nav a {
+            color: #d7e3ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color .2s ease;
+        }
+        nav a:hover {
+            color: #ffffff;
+        }
+        main {
+            margin-top: 26px;
+        }
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 30px;
+            padding: 32px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+            backdrop-filter: blur(18px);
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        textarea, input {
+            width: 100%;
+            min-height: 140px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 18px;
+            padding: 18px;
+            background: rgba(255,255,255,0.08);
+            color: #f4f7ff;
+            font-size: 1rem;
+            outline: none;
+        }
+        input {
+            min-height: 48px;
+        }
+        textarea::placeholder,
+        input::placeholder {
+            color: rgba(255,255,255,0.65);
+        }
+        button {
+            width: fit-content;
+            padding: 14px 26px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 50%, #ff99ac 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(0,0,0,0.24);
+        }
+        .alert {
+            background: rgba(255, 77, 79, 0.14);
+            color: #ffdede;
+            border: 1px solid rgba(255, 77, 79, 0.3);
+            border-radius: 18px;
+            padding: 16px 18px;
+        }
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .spam {
+            background: rgba(255, 92, 92, 0.18);
+            color: #ffdede;
+        }
+        .not-spam {
+            background: rgba(113, 222, 214, 0.18);
+            color: #d5fff4;
+        }
+        .section-title {
+            margin-top: 0;
+            letter-spacing: 0.04em;
+            font-size: 2rem;
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.82);
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            margin-top: 28px;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 700px) {
+            header { flex-direction: column; align-items: flex-start; }
+            .card { padding: 24px; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h2>Spam Detector</h2>
+                <p style="margin: 8px 0 0; color: rgba(255,255,255,0.75);">Clean design for fast spam checks.</p>
+            </div>
+            <nav>
+                <a href="/">Home</a>
+                {% if user.is_authenticated %}
+                    <a href="/predict/">Predict</a>
+                    <a href="/history/">History</a>
+                    <a href="/logout/">Logout</a>
+                {% else %}
+                    <a href="/login/">Login</a>
+                    <a href="/register/">Register</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main>
+            <div class="card">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+
+        <div class="footer">Built with Django • Styled for a fresh, friendly user experience.</div>
+    </div>
+</body>
+</html>

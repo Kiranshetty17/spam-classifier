@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="section-title">Predict Spam</h1>
+<p class="subtitle">Paste the email text below and click Predict. Your result appears instantly.</p>
+{% if error %}
+    <div class="alert">{{ error }}</div>
+{% endif %}
+<form method="post">{% csrf_token %}
+    <textarea name="text" placeholder="Paste email text here..."></textarea>
+    <button>Predict Email</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="section-title">Welcome to Spam Classifier 🚀</h1>
+<p class="subtitle">Type or paste any email text and get an instant spam prediction with a colorful, modern interface.</p>
+<p>Use the Predict page to check emails, or sign up and save your prediction history automatically.</p>
+{% if user.is_authenticated %}
+    <a href="/predict/"><button>Start Predicting</button></a>
+{% else %}
+    <a href="/register/"><button>Get Started</button></a>
+{% endif %}
+{% endblock %}

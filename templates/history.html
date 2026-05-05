@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="section-title">Prediction History</h1>
+<p class="subtitle">Your latest spam checks are listed below, with the most recent first.</p>
+{% if data %}
+    <div style="display: grid; gap: 18px;">
+        {% for item in data %}
+            <div style="padding: 20px; border-radius: 22px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);">
+                <div style="display:flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
+                    <strong style="font-size: 1rem;">Result:</strong>
+                    <span class="result-badge {% if item.result == 'Spam' %}spam{% else %}not-spam{% endif %}">{{ item.result }}</span>
+                </div>
+                <p style="margin: 14px 0 0; white-space: pre-wrap;">{{ item.text }}</p>
+                <p style="margin: 16px 0 0; color: rgba(255,255,255,0.72); font-size: 0.95rem;">Checked on {{ item.created_at|date:"F j, Y H:i" }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No history yet — try making a prediction first!</p>
+{% endif %}
+{% endblock %}
